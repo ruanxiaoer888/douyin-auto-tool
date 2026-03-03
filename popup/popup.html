@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抖音智能运营助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>抖音智能运营助手</h1>
+      <div id="status" class="status idle">待机中</div>
+    </header>
+
+    <!-- Tab导航 -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="tab-message">智能私信</button>
+      <button class="tab" data-tab="tab-comment">留痕引流</button>
+      <button class="tab" data-tab="tab-interact">消息互动</button>
+      <button class="tab" data-tab="tab-logs">日志</button>
+      <button class="tab" data-tab="tab-stats">统计</button>
+    </nav>
+
+    <!-- 功能1：智能私信触达 -->
+    <div id="tab-message" class="tab-content active">
+      <div class="form-group">
+        <label>搜索关键词（每行一个）</label>
+        <textarea id="msg-search-terms" rows="3" placeholder="例如：苏州装修&#10;苏州婚纱摄影"></textarea>
+      </div>
+      <div class="form-group">
+        <label>高意向关键词（每行一个）</label>
+        <textarea id="msg-keywords" rows="3" placeholder="多少钱&#10;怎么收费&#10;价格"></textarea>
+      </div>
+      <div class="form-group">
+        <label>私信模板（{keyword}会替换为匹配的关键词）</label>
+        <textarea id="msg-template" rows="3" placeholder="你好，看到你对{keyword}感兴趣..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>单次最多私信人数</label>
+        <input type="number" id="msg-max" min="1" max="50" value="20">
+      </div>
+      <button class="btn-start" data-task="smart_message">开始执行</button>
+    </div>
+
+    <!-- 功能2：智能留痕引流 -->
+    <div id="tab-comment" class="tab-content">
+      <div class="form-group">
+        <label>搜索关键词（每行一个）</label>
+        <textarea id="cmt-search-terms" rows="3" placeholder="例如：苏州创业&#10;苏州电商"></textarea>
+      </div>
+      <div class="form-group">
+        <label>评论模板</label>
+        <textarea id="cmt-template" rows="3" placeholder="内容很棒，关注了！同行交流可以看看我主页~"></textarea>
+      </div>
+      <div class="form-group">
+        <label>单次最多操作数</label>
+        <input type="number" id="cmt-max" min="1" max="50" value="15">
+      </div>
+      <button class="btn-start" data-task="smart_comment">开始执行</button>
+    </div>
+
+    <!-- 功能3：智能消息互动 -->
+    <div id="tab-interact" class="tab-content">
+      <div class="form-group">
+        <label>补发消息内容</label>
+        <textarea id="interact-text" rows="2" placeholder="你也是在苏州创业的吗"></textarea>
+      </div>
+      <div class="form-group">
+        <label>单次最多发送数</label>
+        <input type="number" id="interact-max" min="1" max="100" value="30">
+      </div>
+      <button class="btn-start" data-task="smart_interact">开始执行</button>
+    </div>
+
+    <!-- 日志 -->
+    <div id="tab-logs" class="tab-content">
+      <div class="log-actions">
+        <button id="btn-refresh-logs" class="btn-small">刷新</button>
+        <button id="btn-clear-logs" class="btn-small btn-danger">清空</button>
+      </div>
+      <div id="log-list" class="log-list"></div>
+    </div>
+
+    <!-- 统计 -->
+    <div id="tab-stats" class="tab-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">今日私信</div>
+          <div class="stat-value" id="stat-today-msg">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">今日评论</div>
+          <div class="stat-value" id="stat-today-cmt">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">今日关注</div>
+          <div class="stat-value" id="stat-today-follow">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">累计私信</div>
+          <div class="stat-value" id="stat-total-msg">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">累计评论</div>
+          <div class="stat-value" id="stat-total-cmt">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">累计关注</div>
+          <div class="stat-value" id="stat-total-follow">0</div>
+        </div>
+      </div>
+      <button id="btn-refresh-stats" class="btn-small" style="margin-top:8px;">刷新统计</button>
+    </div>
+
+    <!-- 通用配置 -->
+    <div class="delay-config">
+      <label>操作间隔：</label>
+      <input type="number" id="delay-min" min="1000" max="30000" step="500" value="3000" style="width:60px;">
+      <span>~</span>
+      <input type="number" id="delay-max" min="1000" max="30000" step="500" value="8000" style="width:60px;">
+      <span>ms</span>
+    </div>
+
+    <!-- 停止按钮 -->
+    <button id="btn-stop" class="btn-stop" style="display:none;">停止任务</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

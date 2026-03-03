@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "抖音智能运营助手",
+  "version": "1.0.0",
+  "description": "抖音自动化运营工具 - 智能私信、评论、互动",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.douyin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.douyin.com/*"],
+      "js": [
+        "utils/delay.js",
+        "utils/storage.js",
+        "utils/logger.js",
+        "content/dom-utils.js",
+        "content/search.js",
+        "content/comment-scanner.js",
+        "content/message-sender.js",
+        "content/auto-comment.js",
+        "content/message-center.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
